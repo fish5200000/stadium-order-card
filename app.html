@@ -282,7 +282,35 @@ body{background:#e9e9e7}
 .pk-btn{display:block;margin-top:18px;background:#ffd54a;color:#3a0a0e;border-radius:12px;padding:13px 0;width:100%;max-width:300px;text-align:center;font-weight:800;font-size:16px;text-decoration:none}
 .pk-copy{margin-top:10px;color:#ffd54a;font-size:13px;text-decoration:underline}
 .pk-btn2{margin-top:12px;color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:12px;padding:11px 0;width:100%;max-width:300px;font-size:15px}
+
+.ac-scene{width:min(70vw,250px);aspect-ratio:63/88;perspective:1100px;touch-action:none;cursor:pointer;margin:0 auto;animation:pop .7s cubic-bezier(.2,.9,.3,1.2)}
+.ac-card{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateY(calc(var(--flip,0deg) + var(--ry,0deg))) rotateX(var(--rx,0deg));transition:transform .55s cubic-bezier(.2,.8,.2,1);border-radius:14px}
+.ac-card.flipped{--flip:180deg}
+.ac-face{position:absolute;inset:0;border-radius:14px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45);text-align:left}
+.ac-front{background:#2a0a12}
+.ac-bg{position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 2px,transparent 2px 14px),linear-gradient(160deg,#5c1324 0%,#2a0a12 55%,#12060a 100%)}
+.ac-frame{position:absolute;inset:10px;border:2px solid rgba(255,255,255,.85);border-radius:9px}
+.ac-photo{position:absolute;left:18px;right:46px;top:46px;bottom:74px;border-radius:6px;background:rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden}
+.ac-photo svg{width:78%;height:auto;opacity:.55}
+.ac-photo span{position:absolute;top:12%;color:#fff;font-size:12px;opacity:.85}
+.ac-side{position:absolute;right:12px;top:44px;bottom:74px;width:30px;display:flex;align-items:center;justify-content:center}
+.ac-side b{writing-mode:vertical-rl;font-family:Oswald,sans-serif;font-weight:700;font-size:28px;letter-spacing:2px;color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.9)}
+.ac-series{position:absolute;left:18px;top:18px;display:flex;align-items:center;gap:6px;color:#fff;font-size:12px;font-weight:500}
+.ac-series i{display:inline-block;width:20px;height:20px;border-radius:50%;background:#fff;color:#8A1C33;font-style:normal;font-weight:900;font-size:12px;line-height:20px;text-align:center}
+.ac-serial{position:absolute;right:18px;top:18px;color:#fff;font-family:Oswald,sans-serif;font-size:12px;opacity:.9}
+.ac-plate{position:absolute;left:18px;right:18px;bottom:18px;height:46px;background:#fff;border-radius:6px;display:flex;align-items:center;gap:10px;padding:0 12px}
+.ac-no{font-family:Oswald,sans-serif;font-weight:700;font-size:26px;color:#8A1C33}
+.ac-nm{font-weight:900;font-size:21px;color:#1F1F1F}
+.ac-foil{position:absolute;inset:0;pointer-events:none;mix-blend-mode:color-dodge;opacity:.55;background:repeating-linear-gradient(var(--fa,120deg),#ff3c5f 0%,#ffd23c 8%,#3cffb4 16%,#3cb4ff 24%,#b43cff 32%,#ff3c5f 40%);background-size:260% 260%;background-position:var(--mx,50%) var(--my,50%)}
+.ac-foil.ac-lines{mix-blend-mode:overlay;opacity:.35;background:repeating-linear-gradient(55deg,rgba(255,255,255,0) 0 6px,rgba(255,255,255,.55) 7px,rgba(255,255,255,0) 9px);background-size:200% 200%;background-position:var(--mx,50%) var(--my,50%)}
+.ac-glare{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.75) 0%,rgba(255,255,255,0) 45%)}
+.ac-back{transform:rotateY(180deg);background:#fbf7f5;padding:16px;display:flex;flex-direction:column;gap:9px;color:#1F1F1F}
+.ac-hd{display:flex;justify-content:space-between;align-items:baseline}.ac-hd b{font-size:18px}.ac-hd span{font-family:Oswald,sans-serif;font-size:13px;color:#595959}
+.ac-sig{flex:1;min-height:0;border-radius:6px;background:#fff;padding:8px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#595959}
+.ac-back table{width:100%;border-collapse:collapse;font-size:12px}.ac-back td{padding:5px 0;border-top:1px solid #E6E6E6}.ac-back td:last-child{text-align:right;font-weight:500}
+.ac-from{font-size:11px;color:#595959;line-height:1.5}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap">
 </head>
 <body>
 <div class="stage" id="stage"><div class="phone" id="phone"></div></div>
@@ -329,11 +357,11 @@ const STORES=[
  {id:'s3',floor:'3F',stall:'',pos:0.5,p:'C',name:'涼太炒泡麵',cat:'麵食',area:'一壘側',color:'#a8740a',rate:4.4,rn:94,prep:10,queue:5,
   note:'品項含麩質、蛋、大豆等，對其過敏者請留意。',
   addons:[["加蛋", 15], ["加起司", 20], ["加肉片", 30]],
-  items:[{id:'i1',sec:'炒泡麵',name:'招牌炒泡麵',price:130,opts:['SPICY'],add:1},{id:'i2',sec:'炒泡麵',name:'起司炒泡麵',price:150,opts:['SPICY'],add:1},{id:'i3',sec:'炒泡麵',name:'泡菜炒泡麵',price:145,opts:['SPICY'],add:1},{id:'i4',sec:'炒泡麵',name:'沙茶牛肉炒泡麵',price:165,opts:['SPICY'],add:1},{id:'i5',sec:'小菜',name:'黃金泡菜',price:40},{id:'i6',sec:'小菜',name:'溫泉蛋',price:25},{id:'i7',sec:'炒泡麵',name:'咖哩炒泡麵',price:150,opts:['SPICY'],add:1},{id:'i8',sec:'炒泡麵',name:'海鮮炒泡麵',price:170,opts:['SPICY'],add:1},{id:'i9',sec:'飲料',name:'冬瓜茶',price:40,opts:['ICE']}]},
+  items:[{id:'i1',sec:'炒泡麵',name:'招牌炒泡麵',price:130,opts:['SPICY'],add:1},{id:'i2',sec:'炒泡麵',name:'起司炒泡麵',price:150,opts:['SPICY'],add:1},{id:'i3',sec:'炒泡麵',name:'泡菜炒泡麵',price:145,opts:['SPICY'],add:1},{id:'i4',sec:'炒泡麵',name:'沙茶牛肉炒泡麵',price:165,opts:['SPICY'],add:1},{id:'i5',sec:'小菜',name:'黃金泡菜',price:40},{id:'i6',sec:'小菜',name:'溫泉蛋',price:25},{id:'i7',sec:'炒泡麵',name:'咖哩炒泡麵',price:150,opts:['SPICY'],add:1},{id:'i8',sec:'炒泡麵',name:'海鮮炒泡麵',price:170,opts:['SPICY'],add:1},{id:'i9',sec:'飲料',name:'冬瓜茶',price:40,opts:['ICE'],drink:1}]},
  {id:'s4',floor:'2F',stall:'中段',pos:0.5,p:'D',name:'九號迴廊',cat:'飲料啤酒',area:'一壘側',color:'#2f5d8a',rate:4.1,rn:111,prep:4,queue:2,alcohol:1,
   note:'取酒類需出示證件，未滿 18 歲請勿購買酒類。',
   addons:[],
-  items:[{id:'i1',sec:'啤酒',name:'生啤酒（大）',price:150,drink:1},{id:'i2',sec:'啤酒',name:'生啤酒（小）',price:100,drink:1},{id:'i3',sec:'特調',name:'水果調酒',price:160,opts:['ICE']},{id:'i4',sec:'無酒精',name:'檸檬氣泡飲',price:80,opts:['ICE','SUGAR'],drink:1},{id:'i5',sec:'特調',name:'莫希托',price:170,opts:['ICE']},{id:'i6',sec:'無酒精',name:'可樂',price:40,opts:['ICE']},{id:'i7',sec:'下酒菜',name:'薯條',price:70,opts:['SAUCE']},{id:'i8',sec:'下酒菜',name:'毛豆',price:60}]},
+  items:[{id:'i1',sec:'啤酒',name:'生啤酒（大）',price:150,drink:1},{id:'i2',sec:'啤酒',name:'生啤酒（小）',price:100,drink:1},{id:'i3',sec:'特調',name:'水果調酒',price:160,opts:['ICE'],drink:1},{id:'i4',sec:'無酒精',name:'檸檬氣泡飲',price:80,opts:['ICE','SUGAR'],drink:1},{id:'i5',sec:'特調',name:'莫希托',price:170,opts:['ICE'],drink:1},{id:'i6',sec:'無酒精',name:'可樂',price:40,opts:['ICE'],drink:1},{id:'i7',sec:'下酒菜',name:'薯條',price:70,opts:['SAUCE']},{id:'i8',sec:'下酒菜',name:'毛豆',price:60}]},
  {id:'s5',floor:'2F',stall:'後段',pos:0.85,p:'E',name:'台灣魷魔王',cat:'炸物炸雞',area:'一壘側',color:'#b5541c',rate:4.3,rn:128,prep:10,queue:9,
   note:'炸油含大豆成分，對其過敏者請留意。',
   addons:[],
@@ -341,7 +369,7 @@ const STORES=[
  {id:'s6',floor:'2F',stall:'中段',pos:0.5,p:'F',name:'翅包飯',cat:'小吃輕食',area:'一壘側',color:'#7a3b2e',rate:4.6,rn:145,prep:7,queue:6,
   note:'品項含麩質、蛋、大豆等，對其過敏者請留意。',
   addons:[["加蛋", 15]],
-  items:[{id:'i1',sec:'招牌',name:'翅包飯',price:75,opts:['SPICY']},{id:'i2',sec:'招牌',name:'雞翅（2 隻）',price:90,opts:['SPICY']},{id:'i3',sec:'鐵板麵',name:'鐵板麵',price:110,opts:['NOODLE'],add:1},{id:'i4',sec:'炸物',name:'薯條',price:60,opts:['SAUCE']},{id:'i5',sec:'炸物',name:'雞米花',price:80,opts:['SAUCE','SPICY']},{id:'i6',sec:'鐵板麵',name:'鐵板麵加蛋',price:125,opts:['NOODLE']},{id:'i7',sec:'飲料',name:'紅茶',price:35,opts:['ICE']}]},
+  items:[{id:'i1',sec:'招牌',name:'翅包飯',price:75,opts:['SPICY']},{id:'i2',sec:'招牌',name:'雞翅（2 隻）',price:90,opts:['SPICY']},{id:'i3',sec:'鐵板麵',name:'鐵板麵',price:110,opts:['NOODLE'],add:1},{id:'i4',sec:'炸物',name:'薯條',price:60,opts:['SAUCE']},{id:'i5',sec:'炸物',name:'雞米花',price:80,opts:['SAUCE','SPICY']},{id:'i6',sec:'鐵板麵',name:'鐵板麵加蛋',price:125,opts:['NOODLE']},{id:'i7',sec:'飲料',name:'紅茶',price:35,opts:['ICE'],drink:1}]},
  {id:'s7',floor:'2F',stall:'前段',pos:0.15,p:'G',name:'Subber（一壘）',cat:'便利商店',area:'一壘側',color:'#4b6b3a',rate:4.0,rn:162,prep:2,queue:3,
   note:'品項含麩質、蛋、大豆等，對其過敏者請留意。',
   addons:[],
@@ -353,11 +381,11 @@ const STORES=[
  {id:'s9',floor:'',stall:'（G 區入口旁）',pos:0.35,p:'I',name:'甘草芭樂',cat:'甜點冰品',area:'一壘側',color:'#b0466e',rate:4.4,rn:196,prep:4,queue:7,
   note:'品項含麩質、蛋、大豆等，對其過敏者請留意。',
   addons:[],
-  items:[{id:'i1',sec:'水果',name:'甘草芭樂（中）',price:80},{id:'i2',sec:'水果',name:'甘草芭樂（大）',price:100},{id:'i3',sec:'水果',name:'梅子番茄',price:80},{id:'i4',sec:'水果',name:'綜合水果盒',price:120},{id:'i5',sec:'水果',name:'甘草芒果青',price:100},{id:'i6',sec:'水果',name:'鳳梨片',price:80},{id:'i7',sec:'果汁',name:'現打西瓜汁',price:80,opts:['ICE']}]},
+  items:[{id:'i1',sec:'水果',name:'甘草芭樂（中）',price:80},{id:'i2',sec:'水果',name:'甘草芭樂（大）',price:100},{id:'i3',sec:'水果',name:'梅子番茄',price:80},{id:'i4',sec:'水果',name:'綜合水果盒',price:120},{id:'i5',sec:'水果',name:'甘草芒果青',price:100},{id:'i6',sec:'水果',name:'鳳梨片',price:80},{id:'i7',sec:'果汁',name:'現打西瓜汁',price:80,opts:['ICE'],drink:1}]},
  {id:'s10',floor:'',stall:'中段',pos:0.5,p:'J',name:'達美樂',cat:'小吃輕食',area:'一壘側',color:'#7a3b2e',rate:4.2,rn:213,prep:7,queue:4,
   note:'品項含麩質、蛋、大豆等，對其過敏者請留意。',
   addons:[],
-  items:[{id:'i1',sec:'披薩',name:'個人超級總匯披薩',price:199},{id:'i2',sec:'披薩',name:'個人夏威夷披薩',price:199},{id:'i3',sec:'點心',name:'雞塊',price:99,opts:['SAUCE']},{id:'i4',sec:'披薩',name:'個人臘腸披薩',price:199},{id:'i5',sec:'點心',name:'烤雞翅',price:149},{id:'i6',sec:'點心',name:'起司條',price:99},{id:'i7',sec:'飲料',name:'可樂',price:40,opts:['ICE']}]},
+  items:[{id:'i1',sec:'披薩',name:'個人超級總匯披薩',price:199},{id:'i2',sec:'披薩',name:'個人夏威夷披薩',price:199},{id:'i3',sec:'點心',name:'雞塊',price:99,opts:['SAUCE']},{id:'i4',sec:'披薩',name:'個人臘腸披薩',price:199},{id:'i5',sec:'點心',name:'烤雞翅',price:149},{id:'i6',sec:'點心',name:'起司條',price:99},{id:'i7',sec:'飲料',name:'可樂',price:40,opts:['ICE'],drink:1}]},
  {id:'s11',floor:'2F',stall:'中段',pos:0.5,p:'K',name:'すき家',cat:'便當飯類',area:'一壘側',color:'#a0522d',rate:4.1,rn:230,prep:6,queue:1,
   note:'品項含麩質、蛋、大豆等，對其過敏者請留意。',
   addons:[["加起司", 20], ["加蛋", 15]],
@@ -373,7 +401,7 @@ const STORES=[
  {id:'s14',floor:'3F',stall:'中段',pos:0.5,p:'N',name:'NENE CHICKEN',cat:'炸物炸雞',area:'三壘側',color:'#b5541c',rate:4.7,rn:281,prep:10,queue:2,
   note:'炸油含大豆成分，對其過敏者請留意。',
   addons:[["加起司粉", 15]],
-  items:[{id:'i1',sec:'炸雞',name:'原味炸雞（半隻）',price:320,add:1},{id:'i2',sec:'炸雞',name:'醬炸雞（半隻）',price:340,opts:['SPICY'],add:1},{id:'i3',sec:'炸雞',name:'雪花起司炸雞（半隻）',price:360},{id:'i4',sec:'點心',name:'薯條',price:80,opts:['SAUCE']},{id:'i5',sec:'炸雞',name:'蒜味炸雞（半隻）',price:340,add:1},{id:'i6',sec:'點心',name:'年糕條',price:90,opts:['SPICY']},{id:'i7',sec:'點心',name:'起司球',price:80},{id:'i8',sec:'飲料',name:'可樂',price:40,opts:['ICE']}]},
+  items:[{id:'i1',sec:'炸雞',name:'原味炸雞（半隻）',price:320,add:1},{id:'i2',sec:'炸雞',name:'醬炸雞（半隻）',price:340,opts:['SPICY'],add:1},{id:'i3',sec:'炸雞',name:'雪花起司炸雞（半隻）',price:360},{id:'i4',sec:'點心',name:'薯條',price:80,opts:['SAUCE']},{id:'i5',sec:'炸雞',name:'蒜味炸雞（半隻）',price:340,add:1},{id:'i6',sec:'點心',name:'年糕條',price:90,opts:['SPICY']},{id:'i7',sec:'點心',name:'起司球',price:80},{id:'i8',sec:'飲料',name:'可樂',price:40,opts:['ICE'],drink:1}]},
  {id:'s15',floor:'2F',stall:'前段',pos:0.15,p:'O',name:'Subber（三壘）',cat:'便利商店',area:'三壘側',color:'#4b6b3a',rate:4.0,rn:298,prep:2,queue:9,alcohol:1,
   note:'品項含麩質、蛋、大豆等，對其過敏者請留意。',
   addons:[],
@@ -409,7 +437,7 @@ const STORES=[
  {id:'s23',floor:'',stall:'正門入口右側',pos:0.5,p:'W',name:'ICE 735',cat:'甜點冰品',area:'本壘後方',color:'#b0466e',rate:4.6,rn:134,prep:4,queue:5,
   note:'品項含麩質、蛋、大豆等，對其過敏者請留意。',
   addons:[],
-  items:[{id:'i1',sec:'冰淇淋',name:'單球冰淇淋',price:90},{id:'i2',sec:'冰淇淋',name:'雙球冰淇淋',price:150},{id:'i3',sec:'冰淇淋',name:'冰淇淋鬆餅',price:170},{id:'i7',sec:'點心',name:'蛋腸',price:70},{id:'i4',sec:'冰淇淋',name:'三球冰淇淋',price:200},{id:'i5',sec:'冰淇淋',name:'開心果冰淇淋',price:110},{id:'i6',sec:'冰淇淋',name:'冰淇淋漂浮飲',price:130}]},
+  items:[{id:'i1',sec:'冰淇淋',name:'單球冰淇淋',price:90},{id:'i2',sec:'冰淇淋',name:'雙球冰淇淋',price:150},{id:'i3',sec:'冰淇淋',name:'冰淇淋鬆餅',price:170},{id:'i7',sec:'點心',name:'蛋腸',price:70},{id:'i4',sec:'冰淇淋',name:'三球冰淇淋',price:200},{id:'i5',sec:'冰淇淋',name:'開心果冰淇淋',price:110},{id:'i6',sec:'冰淇淋',name:'冰淇淋漂浮飲',price:130,drink:1}]},
  {id:'s24',floor:'',stall:'前端',pos:0.05,p:'X',name:'爭鮮',cash:1,cat:'日式料理',area:'一壘側',color:'#8e2c48',rate:4.4,rn:151,prep:9,queue:2,
   note:'品項含麩質、蛋、大豆等，對其過敏者請留意。',
   addons:[],
@@ -421,7 +449,7 @@ const STORES=[
  {id:'s26',floor:'2F',stall:'前段（原肯德基位置）',pos:0.2,p:'Z',name:'德克士',cat:'炸物炸雞',area:'三壘側',color:'#b5541c',rate:4.2,rn:185,prep:10,queue:6,
   note:'炸油含大豆成分，對其過敏者請留意。',
   addons:[],
-  items:[{id:'i1',sec:'炸雞',name:'脆皮炸雞（2 塊）',price:140,opts:['SPICY']},{id:'i2',sec:'漢堡',name:'雞腿堡',price:120,opts:['SPICY']},{id:'i3',sec:'點心',name:'薯條',price:60,opts:['SAUCE']},{id:'i4',sec:'炸雞',name:'辣味炸雞（2 塊）',price:150,opts:['SPICY']},{id:'i5',sec:'漢堡',name:'雞排堡',price:110},{id:'i6',sec:'點心',name:'雞塊',price:70,opts:['SAUCE']},{id:'i7',sec:'飲料',name:'可樂',price:40,opts:['ICE']}]},
+  items:[{id:'i1',sec:'炸雞',name:'脆皮炸雞（2 塊）',price:140,opts:['SPICY']},{id:'i2',sec:'漢堡',name:'雞腿堡',price:120,opts:['SPICY']},{id:'i3',sec:'點心',name:'薯條',price:60,opts:['SAUCE']},{id:'i4',sec:'炸雞',name:'辣味炸雞（2 塊）',price:150,opts:['SPICY']},{id:'i5',sec:'漢堡',name:'雞排堡',price:110},{id:'i6',sec:'點心',name:'雞塊',price:70,opts:['SAUCE']},{id:'i7',sec:'飲料',name:'可樂',price:40,opts:['ICE'],drink:1}]},
  {id:'s27',floor:'',stall:'',pos:0.4,p:'AS',name:'Asahi 生啤攤',cat:'飲料啤酒',area:'一壘側',color:'#2f5d8a',rate:4.5,rn:233,prep:3,queue:4,alcohol:1,
   note:'取酒類需出示證件，未滿 18 歲請勿購買酒類。',
   addons:[],
@@ -429,11 +457,11 @@ const STORES=[
  {id:'s28',floor:'',stall:'中後段（麻藥飯捲旁）',pos:.74,p:'HG',name:'黃冠瑋鹽水雞',cat:'小吃輕食',area:'三壘側',color:'#7a3b2e',rate:4.4,rn:132,prep:6,queue:5,
   note:'品項含麩質、蛋、大豆等，對其過敏者請留意。',
   addons:[["加花椰菜",20],["加玉米筍",20]],
-  items:[{id:'i1',sec:'鹽水雞',name:'招牌鹽水雞',price:120,opts:['SPICY'],add:1},{id:'i2',sec:'鹽水雞',name:'鹽水雞腿',price:150,opts:['SPICY'],add:1},{id:'i3',sec:'鹽水雞',name:'綜合蔬菜',price:80,opts:['SPICY']},{id:'i4',sec:'套餐',name:'鹽水雞套餐',price:180,opts:['SPICY']},{id:'i5',sec:'套餐',name:'鹽水雞腿套餐',price:200,opts:['SPICY']},{id:'i6',sec:'飲料',name:'冬瓜茶',price:40,opts:['ICE']}]},
+  items:[{id:'i1',sec:'鹽水雞',name:'招牌鹽水雞',price:120,opts:['SPICY'],add:1},{id:'i2',sec:'鹽水雞',name:'鹽水雞腿',price:150,opts:['SPICY'],add:1},{id:'i3',sec:'鹽水雞',name:'綜合蔬菜',price:80,opts:['SPICY']},{id:'i4',sec:'套餐',name:'鹽水雞套餐',price:180,opts:['SPICY']},{id:'i5',sec:'套餐',name:'鹽水雞腿套餐',price:200,opts:['SPICY']},{id:'i6',sec:'飲料',name:'冬瓜茶',price:40,opts:['ICE'],drink:1}]},
  {id:'s29',floor:'3F',stall:'後段（原發店雞位置）',pos:.92,p:'DS',name:'炸雞大獅',cat:'炸物炸雞',area:'三壘側',color:'#b5541c',rate:4.6,rn:288,prep:10,queue:7,
   note:'炸油含大豆成分，對其過敏者請留意。',
   addons:[["加起司",20]],
-  items:[{id:'i1',sec:'漢堡',name:'炸雞漢堡',price:150,opts:['SPICY'],add:1},{id:'i2',sec:'漢堡',name:'起司炸雞漢堡',price:170,opts:['SPICY']},{id:'i3',sec:'炸雞',name:'炸雞（3 塊）',price:200,opts:['SPICY']},{id:'i4',sec:'套餐',name:'炸雞漢堡套餐',price:220,opts:['SPICY']},{id:'i5',sec:'套餐',name:'炸雞分享餐',price:380,opts:['SPICY']},{id:'i6',sec:'點心',name:'薯條',price:60,opts:['SAUCE']},{id:'i7',sec:'飲料',name:'可樂',price:40,opts:['ICE']}]}
+  items:[{id:'i1',sec:'漢堡',name:'炸雞漢堡',price:150,opts:['SPICY'],add:1},{id:'i2',sec:'漢堡',name:'起司炸雞漢堡',price:170,opts:['SPICY']},{id:'i3',sec:'炸雞',name:'炸雞（3 塊）',price:200,opts:['SPICY']},{id:'i4',sec:'套餐',name:'炸雞漢堡套餐',price:220,opts:['SPICY']},{id:'i5',sec:'套餐',name:'炸雞分享餐',price:380,opts:['SPICY']},{id:'i6',sec:'點心',name:'薯條',price:60,opts:['SAUCE']},{id:'i7',sec:'飲料',name:'可樂',price:40,opts:['ICE'],drink:1}]}
 ];
 const CATS=['飲料啤酒','便當飯類','麵食','炸物炸雞','小吃輕食','日式料理','甜點冰品','便利商店'];
 const SECTIONS={A:{name:'一壘內野',near:['一壘側','本壘後方','外野','三壘側']},
@@ -676,7 +704,7 @@ function viewStore(){
 
 /* ---------- 愛我杯走 球員卡包（接閃卡頁 stadium-cup-lid/card） ---------- */
 const CARD_URL='https://fish5200000.github.io/stadium-cup-lid/card/';
-const CARD_POOL=[{name:'陳傑憲',num:'24',team:'統一獅',pos:'外野手'},{name:'林立',num:'39',team:'樂天桃猿',pos:'外野手'},{name:'陳晨威',num:'98',team:'樂天桃猿',pos:'外野手'},{name:'林泓育',num:'11',team:'樂天桃猿',pos:'指定打擊'},{name:'梁家榮',num:'5',team:'樂天桃猿',pos:'三壘手'},{name:'宋嘉翔',num:'2',team:'樂天桃猿',pos:'捕手'},{name:'成晉',num:'35',team:'樂天桃猿',pos:'外野手'},{name:'林智平',num:'79',team:'樂天桃猿',pos:'三壘手'},{name:'林子偉',num:'15',team:'樂天桃猿',pos:'二壘手'},{name:'馬傑森',num:'94',team:'樂天桃猿',pos:'游擊手'},{name:'威克',num:'74',team:'樂天桃猿',pos:'外野手'},{name:'陳冠宇',num:'17',team:'樂天桃猿',pos:'投手'},{name:'張育成',num:'99',team:'富邦悍將',pos:'指定打擊'},{name:'王柏融',num:'9',team:'台鋼雄鷹',pos:'外野手'}];
+const CARD_POOL=[{"name": "陳傑憲", "num": "24", "team": "統一獅", "pos": "外野手", "sig": true, "stats": [["2026 打擊率", ".322（打擊王）"], ["2026 安打 / 全壘打", "104 / 5"], ["2026 出賽", "96 場"]]}, {"name": "林立", "num": "39", "team": "樂天桃猿", "pos": "外野手", "sig": false, "stats": [["2026 打擊率", ".287"], ["2026 安打 / 全壘打", "43 / 1"], ["2026 出賽", "49 場"]]}, {"name": "陳晨威", "num": "98", "team": "樂天桃猿", "pos": "外野手", "sig": false, "stats": [["2026 打擊率", ".304"], ["2026 安打", "112"], ["2026 盜壘", "23"]]}, {"name": "林泓育", "num": "11", "team": "樂天桃猿", "pos": "指定打擊", "sig": false, "stats": [["2026 出賽 / 安打", "87 / 80"], ["生涯安打", "1957"], ["生涯全壘打", "219"]]}, {"name": "梁家榮", "num": "5", "team": "樂天桃猿", "pos": "三壘手", "sig": false, "stats": [["2026 打擊率", ".265"], ["2026 安打 / 全壘打", "63 / 1"], ["2026 打點", "32"]]}, {"name": "宋嘉翔", "num": "2", "team": "樂天桃猿", "pos": "捕手", "sig": false, "stats": [["2026 打擊率", ".190"], ["2026 打席", "277"]]}, {"name": "成晉", "num": "35", "team": "樂天桃猿", "pos": "外野手", "sig": false, "stats": []}, {"name": "林智平", "num": "79", "team": "樂天桃猿", "pos": "三壘手", "sig": false, "stats": [["2026 出賽 / 安打", "75 / 62"], ["生涯安打", "1172"]]}, {"name": "林子偉", "num": "15", "team": "樂天桃猿", "pos": "二壘手", "sig": false, "stats": []}, {"name": "馬傑森", "num": "94", "team": "樂天桃猿", "pos": "游擊手", "sig": false, "stats": [["2026 打擊率", ".275"], ["2026 打席", "410"]]}, {"name": "威克", "num": "74", "team": "樂天桃猿", "pos": "外野手", "sig": false, "stats": [["2026 打擊率（至8/12）", ".245"], ["2026 全壘打 / 打點（至8/12）", "4 / 10"], ["日職單季最多轟", "23（2022 巨人）"]]}, {"name": "陳冠宇", "num": "17", "team": "樂天桃猿", "pos": "投手", "sig": false, "stats": [["2025 防禦率", "1.69（生涯最佳）"], ["2025 出賽", "55 場"]]}, {"name": "張育成", "num": "99", "team": "富邦悍將", "pos": "指定打擊", "sig": false, "stats": [["2026 打擊率（至7/7）", ".315"], ["2026 全壘打（至7/7）", "11"], ["加盟悍將", "2024 季中選秀狀元"]]}, {"name": "王柏融", "num": "9", "team": "台鋼雄鷹", "pos": "外野手", "sig": false, "stats": [["2026 里程碑", "生涯 100 轟 / 800 安"], ["2016 打擊率", ".414"], ["中職紀錄", "首位單季 200 安"]]}];
 function fnv(x){let h=2166136261;for(let i=0;i<x.length;i++){h^=x.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h>>>0}
 function lidCk(n){return ('0000'+fnv('aiwo|'+n+'|cup').toString(36)).slice(-4)}
 function tpeDay(){return new Date(Date.now()+8*3600e3).toISOString().slice(0,10)}
@@ -702,10 +730,22 @@ function viewPack(){
   if(st.pack.reveal!=null){
     const k=o.packs[st.pack.reveal],c=cardOf(k.lid),more=o.packs.some(x=>!x.opened);
     return `<div class="pk-mask"><button class="pk-x" data-a="packclose">✕</button>
-     <div class="pk-sub" style="margin-top:0">杯蓋 No.${lidStr(k.lid)}</div>
-     <div class="pcard"><div class="pin"><div class="pteam">${c.team}</div><div class="pnum">${c.num}</div><div class="pname">${c.name}</div><div class="ppos">${c.pos}</div>
-       <div class="pbadge">${c.name==='陳傑憲'?'簽名閃卡':'球員閃卡'}</div></div></div>
-     <div class="pk-title" style="margin-top:18px">抽到 ${c.name}！</div>
+     <div class="pk-sub" style="margin-top:0;margin-bottom:10px">杯蓋 No.${lidStr(k.lid)}・你抽到的愛我杯走閃卡</div>
+     <div class="ac-scene" data-a="acflip"><div class="ac-card" id="accard">
+       <div class="ac-face ac-front"><div class="ac-bg"></div>
+         <div class="ac-photo"><svg viewBox="0 0 120 140" aria-hidden="true"><path fill="#fff" d="M60 18c14 0 24 11 24 25s-10 26-24 26-24-12-24-26 10-25 24-25zM30 40c2-18 15-28 30-28s28 10 30 28H30zM12 140c2-34 22-56 48-56s46 22 48 56z"/></svg><span>照片在完整閃卡</span></div>
+         <div class="ac-side"><b>COMEBACK</b></div>
+         <div class="ac-series"><i>愛</i>愛我杯走 2026</div>
+         <div class="ac-serial">No.${lidStr(k.lid)}/1000</div>
+         <div class="ac-plate"><span class="ac-no">${c.num}</span><span class="ac-nm">${c.name}</span></div>
+         <div class="ac-frame"></div><div class="ac-foil"></div><div class="ac-foil ac-lines"></div><div class="ac-glare"></div></div>
+       <div class="ac-face ac-back"><div class="ac-hd"><b>${c.name}</b><span>${c.num?'#'+c.num:c.team}</span></div>
+         <div class="ac-sig">${c.sig?'簽名在完整閃卡':'簽名待補'}</div>
+         <table><tr><td>守備位置</td><td>${c.pos}</td></tr>${(c.stats||[]).map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>
+         <div class="ac-from">這張卡綁在愛我杯走 No.${lidStr(k.lid)} 上。蓋子是用洗到退休的循環杯做的。</div></div>
+     </div></div>
+     <div class="pk-sub" style="margin-top:12px;font-size:12px">手指在卡片上滑動看閃光，點一下翻面</div>
+     <div class="pk-title" style="margin-top:10px">抽到 ${c.name}！</div>
      <div class="pk-sub">完整閃卡有球員照片、應援曲，還能集點、幫球員投票</div>
      <a class="pk-btn" href="${lidLink(k.lid)}" target="_blank" rel="noopener">看完整閃卡 ›</a>
      <button class="pk-copy" data-a="copylink" data-l="${lidLink(k.lid)}">複製閃卡連結（杯蓋碼 ${lidCode(k.lid)}）</button>
@@ -720,6 +760,10 @@ function viewPack(){
      :`<button class="pack ${un?'':'locked'}" data-a="packtear" data-i="${i}"><div class="pt"></div><div class="pl">愛我杯走<br><b>球員卡包</b><small>No.${lidStr(k.lid)}</small></div>${un?'':'<div class="lock">🔒</div>'}</button>`).join('')}</div>
    <button class="pk-btn2" data-a="packclose">${un?'等一下再開':'知道了'}</button></div>`;
 }
+document.addEventListener('pointermove',e=>{const c=document.getElementById('accard');if(!c)return;const r=c.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;if(x<-.2||x>1.2||y<-.2||y>1.2)return;
+  c.style.setProperty('--mx',(x*100)+'%');c.style.setProperty('--my',(y*100)+'%');c.style.setProperty('--gx',(x*100)+'%');c.style.setProperty('--gy',(y*100)+'%');
+  c.style.setProperty('--ry',((x-.5)*16)+'deg');c.style.setProperty('--rx',((.5-y)*12)+'deg')});
 function viewSheet(){
   const sh=st.sheet;if(!sh)return '';
   const s=S(sh.sid),it=item(sh.sid,sh.iid);
@@ -870,9 +914,9 @@ function submit(){
   st.orders.push(o);Object.assign(st,{cart:[],slot:null,points:false,cur:o.id,view:'order',vendorStore:groups[0].sid,pack:cups?{oid:o.id,reveal:null}:null});
   o.synced=false;render();toast('付款完成，已送出 '+groups.length+' 張店家訂單');
   if(DB)pushOrder(o);
-  if(o.pickup.mode==='asap')groups.forEach((g,i)=>{
+  if(o.pickup.mode==='asap'){if(cups)o.waitAck=true;groups.forEach((g,i)=>{
     setTimeout(()=>{if(g.status==='accepted')advance(o,g,'cooking')},1500+i*500);
-    setTimeout(()=>{if(g.status==='cooking')advance(o,g,'ready')},4000+i*1200)});
+    if(!cups)setTimeout(()=>{if(g.status==='cooking')advance(o,g,'ready')},4000+i*1200)})}
 }
 /* ---------- 同步到店家（db） ---------- */
 let DB=null;
@@ -1011,7 +1055,10 @@ document.addEventListener('click',e=>{
   const a=b.dataset.a;
   if(a==='closesheet'){if(b.classList.contains('mask')&&e.target.closest('[data-stop]'))return;st.sheet=null;st._keepScroll=true;return renderPhone()}
   if(a==='copylink'){const l=b.dataset.l;try{navigator.clipboard.writeText(l).then(()=>toast('已複製，貼到瀏覽器打開就是同一張卡'),()=>toast(l))}catch(e){toast(l)}return}
-  if(a==='packclose'){st.pack=null;st._keepScroll=true;return renderPhone()}
+  if(a==='acflip'){const c=document.getElementById('accard');if(c)c.classList.toggle('flipped');return}
+  if(a==='packclose'){const po=st.pack&&st.orders.find(x=>x.id===st.pack.oid);
+    if(po&&po.waitAck){po.waitAck=false;po.groups.forEach((g,i)=>setTimeout(()=>{if(g.status==='accepted')advance(po,g,'cooking');if(g.status==='cooking')advance(po,g,'ready')},3000+i*800))}
+    st.pack=null;st._keepScroll=true;return renderPhone()}
   if(a==='packopen'){const o=st.orders.find(x=>x.id===b.dataset.o);if(!packsUnlocked(o))return toast('領到飲料、店員確認交付後才能開');st.pack={oid:o.id,reveal:null};st._keepScroll=true;return renderPhone()}
   if(a==='packnext'){st.pack.reveal=null;st._keepScroll=true;return renderPhone()}
   if(a==='packtear'){const o=st.orders.find(x=>x.id===st.pack.oid);if(!packsUnlocked(o))return toast('領到飲料、店員確認交付後才能開');
